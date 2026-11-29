@@ -12,6 +12,8 @@
 
 ### Assembly Code
 
+[Assembly Code Reading Skills](SHP_Assembly_Code_Reading_Study_Guide.pdf)
+
 ## Reverse Engineering
 
 ### Static Reverse Engineering Techniques
