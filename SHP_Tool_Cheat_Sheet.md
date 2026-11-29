@@ -9,7 +9,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Process and Module Information
 
 | Task | API |
-|---|---|
+| --- | --- |
 | Get the main executable | `Process.mainModule` (`.base`, `.size`, `.enumerateRanges('r-x')`) |
 | Get a libc function | `Module.getGlobalExportByName('strcmp')` |
 | Calculate PIE address at runtime | Ghidra offset + `Process.mainModule.base` |
@@ -17,7 +17,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Hooking and Interception
 
 | Task | API |
-|---|---|
+| --- | --- |
 | Hook a function (intercept calls) | `Interceptor.attach(addr, { onEnter(args) {…}, onLeave(retval) {…} })` |
 | Replace a function entirely | `Interceptor.replace(addr, new NativeCallback(() => 0, 'int', []))` |
 | Call a function directly | `new NativeFunction(addr, 'void', ['pointer', 'uint32'])(p, 42)` |
@@ -25,7 +25,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Inspection and Debugging
 
 | Task | API |
-|---|---|
+| --- | --- |
 | Get the return address (who called me?) | `this.returnAddress` |
 | Print a call stack | `Thread.backtrace(this.context)` |
 | Decode an instruction | `Instruction.parse(p)` → `.mnemonic`, `.operands`, `.next` |
@@ -33,7 +33,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Memory Access
 
 | Task | API |
-|---|---|
+| --- | --- |
 | Read a C string | `p.readCString()` |
 | Read a 32-bit value | `p.readU32()` |
 | Read a pointer | `p.readPointer()` |
@@ -46,7 +46,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Memory and Search
 
 | Task | API |
-|---|---|
+| --- | --- |
 | Pointer arithmetic | `p.add(8)`, `p.sub(base)`, `p.equals(q)`, `ptr('0x1234')` |
 | Allocate memory | `Memory.alloc(48)` |
 | Search memory for pattern | `Memory.scanSync(base, size, '46 4c 41 47 ?? 7b')` |
@@ -56,6 +56,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Key Formula
 
 **For PIE binaries:** Runtime address = `Process.mainModule.base.add(Ghidra_offset)`
+
 - Ghidra default base for PIE: `0x100000`
 - Actual runtime base: varies; use `Process.mainModule.base` to get it
 
@@ -66,7 +67,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### File and Project Management
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | New Project | `Ctrl+N` | File → New Project |
 | Open Project | `Ctrl+O` | File → Open Project |
 | Close Project | `Ctrl+W` | File → Close Project |
@@ -78,7 +79,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Help and Customization
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Ghidra Help | `F1` | Help → Contents |
 | About Ghidra | — | Help → About Ghidra |
 | About Program | — | Help → About *program name* |
@@ -89,7 +90,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Markup and Code Annotation
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Undo | `Ctrl+Z` | Edit → Undo |
 | Redo | `Ctrl+Shift+Z` | Edit → Redo |
 | Save Program | `Ctrl+S` | File → Save *program name* |
@@ -105,7 +106,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Data Type Definition
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Define Data | `T` | ❖ → Data → Choose Data Type / *type* |
 | Repeat Define Data | `Y` | ❖ → Data → Last Used: *type* |
 | Cycle Integer Types | `B` | ❖ → Data → Cycle (byte, word, dword, qword) |
@@ -118,14 +119,14 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Variable and Type Editing (in Decompiler)
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Rename Variable | `L` | ❖ → Rename Variable |
 | Retype Variable | `Ctrl+L` | ❖ → Retype Variable |
 
 ### Navigation
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Go To | `G` | Navigation → Go To |
 | Back | `Alt+←` | — |
 | Forward | `Alt+→` | — |
@@ -143,7 +144,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Windows and Panels
 
 | Window | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Bookmarks | `Ctrl+B` | Window → Bookmarks |
 | Byte Viewer | — | Window → Bytes: *program name* |
 | Function Call Trees | — | Window → Function Call Trees |
@@ -160,7 +161,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Search Operations
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Search Memory | `S` | Search → Memory |
 | Search Program Text | `Ctrl+Shift+E` | Search → Program Text |
 | Search For Matching Instructions | — | Search → For Matching Instructions |
@@ -173,7 +174,7 @@ Quick reference for Frida 17 API and Ghidra during the practical exam. Keep this
 ### Miscellaneous
 
 | Action | Shortcut | Menu |
-|---|---|---|
+| --- | --- | --- |
 | Program Differences | `2` | Tools → Program Differences |
 | Rerun Script | `Ctrl+Shift+R` | — |
 | Cross References | — | ❖ → References → Show References to *context* |
@@ -234,7 +235,7 @@ Interceptor.attach(addr, {
 ### Execution Control
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Run with arguments | `run arglist` |
 | Run with current arguments | `run` |
 | Set command-line arguments | `set args arglist` |
@@ -248,7 +249,7 @@ Interceptor.attach(addr, {
 ### Displaying State
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Show full runtime context (stack, registers, instructions) | `context` |
 | Print register value (e.g., `$rax` in hex) | `print /x $rax` |
 | Print register in decimal | `print /d $rax` |
@@ -260,7 +261,7 @@ Interceptor.attach(addr, {
 ### Breakpoints and Watchpoints
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Set breakpoint at address | `break *addr` |
 | Set breakpoint at function | `break *foo` |
 | Set breakpoint at PIE offset (from binary start) | `pie break addr` |
@@ -274,7 +275,7 @@ Interceptor.attach(addr, {
 ### Tampering with Code and Data
 
 | Task | Command |
-|---|---|
+| --- | --- |
 | Jump to address and continue | `jump *addr` |
 | Assemble instruction at address | `assemble --mode 64 --arch x86 --overwrite-location addr insn` |
 | Set register value | `set variable $rax = 0x1234` |

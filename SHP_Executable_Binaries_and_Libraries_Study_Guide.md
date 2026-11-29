@@ -63,7 +63,7 @@ When comparing files, distinguish:
 Common x86-64 ELF relocation concepts to recognize:
 
 | Type | Typical role |
-|---|---|
+| --- | --- |
 | `R_X86_64_PC32` | 32-bit signed PC-relative address, often a call or RIP-relative data reference |
 | `R_X86_64_PLT32` | PC-relative call through a PLT stub |
 | `R_X86_64_64` | 64-bit absolute address field |
@@ -93,7 +93,7 @@ For reverse-engineering resilience:
 ## 2. ELF section map
 
 | Section | Purpose | Memory |
-|---|---|---|
+| --- | --- | --- |
 | `.text` | Executable code | RX |
 | `.init` | Runtime initialization code | RX |
 | `.fini` | Runtime finalization code | RX |
@@ -248,7 +248,7 @@ The two `lea` instructions loading values into `%rdi` in Exercise 3 calculate ad
 ## 6. Static linking versus dynamic linking
 
 | Property | Static linking | Dynamic linking |
-|---|---|---|
+| --- | --- | --- |
 | Library code | Copied/linked into executable | Loaded separately at runtime |
 | Symbol resolution | Mostly at link time | Completed/updated by loader |
 | Startup | No shared-library dependency resolution | Uses `.interp` and `.dynamic` |
@@ -424,4 +424,3 @@ strings -d binary
 - Plaintext strings provide entry points for license checks, crypto, errors, commands, file formats, and configuration.
 - `-t x` provides an offset for follow-up disassembly or hex dumping.
 - `-d` reduces noise and focuses on initialized data.
-

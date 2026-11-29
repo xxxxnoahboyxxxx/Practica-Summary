@@ -16,7 +16,7 @@ This guide covers material from **“Disassemblers and Decompilers: an Introduct
 ### Linear sweep versus recursive descent
 
 | Method | How it proceeds | Useful intuition | Main risk |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Linear sweep | Decodes sequentially through a code region, moving on by instruction width; on an invalid byte sequence it may advance and try again | Can discover instruction-like bytes without knowing the control flow | Can decode embedded data or junk bytes as instructions |
 | Recursive descent | Starts at known entry points and follows identifiable control-flow successors | Tracks reachable code and direct branches/calls | Can miss unknown function entries and indirect branch/call targets |
 
@@ -51,7 +51,7 @@ Use the Decompile window to understand intent quickly, then verify the key opera
 ## 3. Ghidra CodeBrowser: essential views
 
 | View | Best use |
-|---|---|
+| --- | --- |
 | **Listing** | Assembly, bytes, addresses, labels, comments, XREFs, and instruction-level verification |
 | **Decompile** | Readable pseudocode; rename/retype variables; inspect parameters and return values |
 | **Function Graph** | One function's CFG: basic blocks, branch edges, loops, and paths |
@@ -84,7 +84,7 @@ Comments may include links to addresses, symbols, programs, or URLs. Label names
 ### Search and lookup: choose the matching search
 
 | Search feature | Use it to find… | Important distinction |
-|---|---|---|
+| --- | --- | --- |
 | **Goto (`G`) / wildcard table** | Labels or symbols by name/pattern, or an address/offset | `FUN*` finds matching symbols; sort/filter the results |
 | **Search Program Text** | Text already present in Ghidra markup: labels, comments, fields, etc. | Searches annotations/markup, not arbitrary raw bytes; no wildcards |
 | **Search Memory** | A byte pattern, string, number, or regular-expression pattern in memory | Search can be restricted to a selection |
