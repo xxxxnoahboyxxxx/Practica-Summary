@@ -4,6 +4,8 @@
 
 [Cheat Sheet](SHP_Tool_Cheat_Sheet.pdf)
 
+[All Tool Commands and Options](SHP_All_Tool_Commands_Quick_Reference.pdf)
+
 Main signature: `int main(int argc, char ** argv)`
 
 ## Binaries
@@ -42,6 +44,6 @@ Main signature: `int main(int argc, char ** argv)`
 
 ## Software Protection
 
-[A Tutorial on Software Obfuscation](SHP_Software_Obfuscation_Study_Guide.pdf)
-
 [Tigress Obfuscation](SHP_Tigress_Obfuscation_Study_Guide.pdf)
+
+[A Tutorial on Software Obfuscation](SHP_Software_Obfuscation_Study_Guide.pdf)
