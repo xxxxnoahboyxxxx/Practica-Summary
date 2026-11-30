@@ -4,6 +4,8 @@
 
 [Cheat Sheet](SHP_Tool_Cheat_Sheet.pdf)
 
+Main signature: `int main(int argc, char ** argv)`
+
 ## Binaries
 
 ### Binary File Format
@@ -43,4 +45,3 @@
 [A Tutorial on Software Obfuscation](SHP_Software_Obfuscation_Study_Guide.pdf)
 
 [Tigress Obfuscation](SHP_Tigress_Obfuscation_Study_Guide.pdf)
-
